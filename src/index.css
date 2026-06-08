@@ -132,10 +132,9 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%230038a8' d='M0 0h512v256H0z'/%3E%3Cpath fill='%23ce1126' d='M0 256h512v256H0z'/%3E%3Cpolygon fill='%23fff' points='0,0 256,256 0,512'/%3E%3Ccircle cx='85' cy='256' r='40' fill='%23fcd116'/%3E%3C/svg%3E") no-repeat center/cover;
-    border: 1px solid #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
     z-index: 25;
+    overflow: hidden;
+    /* Флаг будет отображен здесь как дочерний элемент */
   }
 
   .creator-sparkles {

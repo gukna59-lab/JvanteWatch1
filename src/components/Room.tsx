@@ -14,13 +14,14 @@ interface RoomProps {
   username: string;
   uid?: string;
   avatar?: string;
+  country?: string;
   onLeave: () => void;
   isPublic?: boolean;
   onOpenSidebar?: () => void;
   hasUnreadMessages?: boolean;
 }
 
-export function Room({ roomId, roomName, username, uid, avatar, onLeave, isPublic = true, onOpenSidebar, hasUnreadMessages }: RoomProps) {
+export function Room({ roomId, roomName, username, uid, avatar, country, onLeave, isPublic = true, onOpenSidebar, hasUnreadMessages }: RoomProps) {
   const [roomState, setRoomState] = useState<RoomState | null>(null);
   const [users, setUsers] = useState<User[]>([]);
   const [me, setMe] = useState<User | null>(null);
@@ -135,7 +136,7 @@ export function Room({ roomId, roomName, username, uid, avatar, onLeave, isPubli
 
     socket.on('connect', () => {
       setIsConnected(true);
-      socket.emit('join_room', { roomId, roomName, username, uid, avatar, isPublic });
+      socket.emit('join_room', { roomId, roomName, username, uid, avatar, country, isPublic });
     });
 
     socket.on('disconnect', () => {

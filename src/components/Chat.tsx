@@ -194,7 +194,11 @@ export function Chat({ messages, onSendMessage, onAvatarClick }: ChatProps) {
                 <div className="flex gap-2 w-full">
                   {msg.isCreator ? (
                     <div className="creator-frame-wrapper shrink-0">
-                       <div className="creator-flag"></div>
+                       {msg.country && (
+                          <div className="creator-flag">
+                             <img src={`https://flagcdn.com/w40/${msg.country.toLowerCase()}.png`} alt={msg.country} className="w-full h-full object-cover" />
+                          </div>
+                       )}
                        <div className="creator-crown"></div>
                        <div className="creator-sparkles"></div>
                        <div className="creator-particles"></div>

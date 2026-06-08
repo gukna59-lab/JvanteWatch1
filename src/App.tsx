@@ -191,7 +191,7 @@ export default function App() {
          ))}
       </AnimatePresence>
       {view === 'room' && roomId && username ? (
-        <Room roomId={roomId} roomName={roomName || undefined} username={username} uid={uid || undefined} avatar={avatar || undefined} onLeave={handleLeave} isPublic={isPublicRoom} onOpenSidebar={() => setIsSidebarOpen(true)} />
+        <Room roomId={roomId} roomName={roomName || undefined} username={username} uid={uid || undefined} avatar={avatar || undefined} country={currentUser?.country} onLeave={handleLeave} isPublic={isPublicRoom} onOpenSidebar={() => setIsSidebarOpen(true)} />
       ) : view === 'anime' ? (
         <AnimeHome onBack={() => setView('lobby')} user={currentUser} username={username} avatar={avatar} />
       ) : (

@@ -88,6 +88,7 @@ async function startServer() {
     username: string;
     avatar?: string;
     color: string;
+    country?: string;
     currentTimestamp: number;
     isCreator?: boolean;
   }
@@ -99,6 +100,7 @@ async function startServer() {
     username: string;
     avatar?: string;
     color: string;
+    country?: string;
     text: string;
     type?: 'text' | 'image' | 'voice' | 'file';
     mediaUrl?: string;
@@ -987,7 +989,7 @@ async function startServer() {
         socket.leave(socialRoomId);
     });
 
-    socket.on('join_room', ({ roomId, roomName, username, uid, avatar, isPublic = true }) => {
+    socket.on('join_room', ({ roomId, roomName, username, uid, avatar, country, isPublic = true }) => {
       // Leave previous room if any
       if (currentRoomId && currentRoomId !== roomId) {
         socket.leave(currentRoomId);
@@ -1033,6 +1035,7 @@ async function startServer() {
         username: username || `User ${socket.id.substring(0, 4)}`,
         avatar: avatar || undefined,
         color,
+        country: country || undefined,
         currentTimestamp: 0,
         isCreator
       };
@@ -1272,6 +1275,7 @@ async function startServer() {
         username: currentUser.username,
         avatar: currentUser.avatar,
         color: currentUser.color,
+        country: currentUser.country,
         text: text ? text.trim() : '',
         type,
         mediaUrl,

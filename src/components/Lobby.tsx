@@ -500,13 +500,9 @@ export function Lobby({ onJoin, onWatchAnime, user, defaultUsername, defaultAvat
                  {avatar ? <img src={avatar} alt="avatar" className="w-full h-full object-cover" /> : <Logo />}
                </div>
              </div>
-             {user?.isCreator && (
-               <div className="absolute -top-2 -left-2 w-6 h-6 bg-amber-500 rounded-full flex items-center justify-center border-2 border-[#0A0C10] shadow-sm z-20 pointer-events-none vip-badge">
-                 <BadgeCheck className="w-4 h-4 text-white" />
-               </div>
-             )}
+
              {country && (
-               <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#1F2937] rounded-full flex items-center justify-center text-[12px] border-2 border-[#0A0C10] overflow-hidden leading-none shadow-sm z-20">
+               <div className="absolute -top-2 -left-2 w-6 h-6 bg-[#1F2937] rounded-full flex items-center justify-center text-[14px] border-2 border-[#0A0C10] overflow-hidden leading-none shadow-sm z-20">
                  {generateFlagEmoji(country)}
                </div>
              )}
@@ -733,15 +729,11 @@ export function Lobby({ onJoin, onWatchAnime, user, defaultUsername, defaultAvat
                           </div>
                        </div>
                        {viewingUser.country && (
-                          <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-[#1F2937] rounded-full flex items-center justify-center text-[18px] border-4 border-[#11141A] overflow-hidden leading-none shadow-md z-20">
+                          <div className="absolute -top-2 -left-2 w-8 h-8 bg-[#1F2937] rounded-full flex items-center justify-center text-[18px] border-4 border-[#11141A] overflow-hidden leading-none shadow-md z-20">
                              {generateFlagEmoji(viewingUser.country)}
                           </div>
                        )}
-                       {viewingUser.isCreator && (
-                          <div title="Верифицированный VIP-аккаунт" className="absolute -top-2 -left-2 w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center border-4 border-[#11141A] shadow-md z-20 cursor-help vip-badge">
-                             <BadgeCheck className="w-5 h-5 text-white" />
-                          </div>
-                       )}
+
                     </div>
                     <h2 className={`text-2xl font-bold flex items-center gap-1 ${viewingUser.isCreator ? 'creator-bubble' : ''}`}>
                       {viewingUser.username}
